@@ -2,23 +2,23 @@
 services:
   redis:
     image: redis:7-alpine
-    container_name: chai-aur-redis
+    container_name: redis-cache-service
     ports:
       - "6379:6379"
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
-      - redis-data:/data
+      - redis-storage:/data
 
   mongo:
     image: mongo:7
-    container_name: chai-aur-mongo
+    container_name: mongodb-database-service
     ports:
       - "27017:27017"
     environment:
-      MONGO_INITDB_DATABASE: chai_aur_redis
+      MONGO_INITDB_DATABASE: chai_aur_redis_v2
     volumes:
-      - mongo-data:/data/db
+      - mongo-storage:/data/db
 
 volumes:
-  redis-data:
-  mongo-data:
+  redis-storage:
+  mongo-storage:
